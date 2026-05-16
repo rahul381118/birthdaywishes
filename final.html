@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Monika 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif; /* Normal clean font */
+      color: #ffffff;
+      overflow-x: hidden;
+      background-color: rgb(255, 255, 255); /* fallback if image fails */
+    }
+    h1, h2 {
+      font-family: Verdana, sans-serif; /* Simple headings */
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff69b4; }
+      to { text-shadow: 0 0 20px #00ffff; }
+    }
+    button {
+      font-family: Arial, sans-serif;
+      background: #ff69b4;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      animation: fadeIn 1.5s ease;
+    }
+    button:hover { transform: scale(1.1); background: #00ffff; }
+    .page {
+      display: none;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding-top: 20%;
+      animation: fadeIn 1.5s ease;
+    }
+    .active { display: block; }
+    p {
+      font-size: 18px;
+      font-family: Arial, sans-serif;
+      animation: slideUp 1.5s ease;
+    }
+    .gift {
+      width: 120px;
+      margin-top: 20px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    /* Typing effect with blinking cursor */
+    #answer {
+      margin-top:20px;
+      font-size:20px;
+      font-weight:bold;
+      display:none;
+      white-space: pre-wrap;
+      width: fit-content;
+      overflow: hidden;
+      border-right: 2px solid #ff69b4;
+      animation: blinkCursor 0.7s infinite;
+    }
+    @keyframes blinkCursor {
+      from { border-right-color: #ff69b4; }
+      to { border-right-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div id="page1" class="page active" style="background-image:url('YCqfvprCxayQwjYthRXcN.jpeg');">
+    <h1>✨ Heyy Monika ✨</h1>
+    <p>Ready for some cute questions?</p>
+    <button onclick="showPage('page2')">Yeah Let's Go 😊</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2" class="page" style="background-image:url('jxrTatp9scRDA7asP7yD1.jpeg');">
+    <h2>Am I your best friend forever? 🌙</h2>
+    <button onclick="showPage('page3yes')">Yeah 💕</button>
+    <button onclick="showPage('page3no')">No 🙈</button>
+  </div>
+
+  <!-- Page 3 (Yes) -->
+  <div id="page3yes" class="page" style="background-image:url('haha.jpeg');">
+    <h2>Ha Ha I knew it! 🌟</h2>
+    <p>Here’s another one…</p>
+    <button onclick="showPage('page4')">Adhana pathen Next povom😂</button>
+  </div>
+
+  <!-- Page 3 (No) -->
+  <div id="page3no" class="page" style="background-image:url('sxw1Bcsk5NqpaKJu5rnQW.jpeg');">
+    <h2>That’s impossible! 🙈</h2>
+    <p>You can’t escape me 💫</p>
+    <button onclick="showPage('page4')">Okay, let’s celebrate anyway 🤣🎉</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div id="page4" class="page" style="background-image:url('surprice.jpeg');">
+    <h2>Do you love surprises? 🎁</h2>
+    <button onclick="showPage('page5')">Hann 💖</button>
+    <button onclick="showPage('page5')">Not really 😅</button>
+  </div>
+
+  <!-- Page 5 -->
+  <div id="page5" class="page" style="background-image:url('sxw1Bcsk5NqpaKJu5rnQW.jpeg');">
+    <h2>I know you like to explore the stars one day 🌌</h2>
+    <button onclick="showAnswer()">Yes ✨</button>
+    <button onclick="showAnswer()">Maybe 🚀</button>
+    <p id="answer"></p>
+    <button id="continueBtn" style="display:none;" onclick="showPage('final')">Seri ok wish panniren adhuku dhana vandhen😅</button>
+  </div>
+
+  <!-- Final Page -->
+  <div id="final" class="page" style="background-image:url('Un9xmhpmSK4rioahrZotx.jpeg');">
+    <h1>🎂 Happiest Birthday Monikaa 🎂</h1>
+    <p>Monika, you are truly special. On your birthday, I wish you endless joy, laughter, and dreams as vast as the Milky Way galaxy. 🌌</p>
+    <p>I’m really lucky to have you in my life. Stay happy, keep smiling, and keep dreaming big like the universe you love. Maybe I’m not your first best friend, but whenever you need someone in this world, I’ll always be there for you 🤍...
+    May your days sparkle like star clusters ✨</p>
+    <p>Happy Birthday, Monika — you’ll always be cherished as the best friend anyone could ask for 💕
+      And last thing one we will achive our dearm stay strong stay positivee❤️‍🩹🤝...
+    </p>
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function showAnswer() {
+      const answerText = "🌟 Don't worry definitely one day it will happen! 🌟";
+      const answerElement = document.getElementById('answer');
+      answerElement.style.display = 'block';
+      answerElement.textContent = "";
+      let i = 0;
+      function typeWriter() {
+        if (i < answerText.length) {
+          answerElement.textContent += answerText.charAt(i);
+          i++;
+          setTimeout(typeWriter, 50); // typing speed
+        } else {
+          document.getElementById('continueBtn').style.display = 'inline-block';
+        }
+      }
+      typeWriter();
+    }
+  </script>
+</body>
+</html>
